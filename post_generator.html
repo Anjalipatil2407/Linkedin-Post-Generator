@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple LinkedIn Post Generator</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#0a66c2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    width:350px;
+    border-radius:10px;
+}
+
+select, textarea, button{
+    width:100%;
+    margin-top:10px;
+    padding:8px;
+}
+
+button{
+    background:#0a66c2;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.output{
+    margin-top:15px;
+    background:#f2f2f2;
+    padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h3>LinkedIn Post Generator</h3>
+
+<select id="topic">
+<option>HTML</option>
+<option>CSS</option>
+<option>JavaScript</option>
+<option>C++</option>
+</select>
+
+<select id="tone">
+<option>Professional</option>
+<option>Confident</option>
+<option>Learning</option>
+</select>
+
+<textarea id="extra" placeholder="Write something extra (optional)"></textarea>
+
+<button onclick="makePost()">Generate</button>
+
+<div class="output" id="result"></div>
+
+</div>
+
+<script>
+
+function makePost(){
+
+var topic = document.getElementById("topic").value;
+var tone = document.getElementById("tone").value;
+var extra = document.getElementById("extra").value;
+
+var text = "";
+
+if(tone == "Professional"){
+text = "I am improving my skills in " + topic + 
+". Learning and building projects daily. #Growth";
+}
+
+else if(tone == "Confident"){
+text = topic + " is helping me grow as a developer. Feeling proud of my progress! #DeveloperLife";
+}
+
+else{
+text = "Started learning " + topic + 
+" and enjoying the journey. Every day is a new lesson! #Learning";
+}
+
+if(extra != ""){
+text = text + " " + extra;
+}
+
+document.getElementById("result").innerHTML = text;
+
+}
+
+</script>
+
+</body>
+</html>
